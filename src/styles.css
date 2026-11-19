@@ -1,0 +1,277 @@
+/* Tailwind v4 entry and the shared visual language for MetaWebkit */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'chizzen';
+  src: local('chizzen'), local('Cinzel');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Poppins", sans-serif;
+  --font-heading: "chizzen", "Cinzel", "Poppins", sans-serif;
+  --font-display: "chizzen", "Cinzel", "Poppins", sans-serif;
+
+  /* Custom requested color palette */
+  --color-brand-blue: #619DC6;
+  --color-brand-sky: #A6C8E2;
+  --color-brand-blush: #FFF4F4;
+  --color-brand-btn: #464B71;
+  --color-brand-btn-hover: #363a58;
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: #FFF4F4;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #464B71;
+  --primary-foreground: #ffffff;
+  --secondary: #A6C8E2;
+  --secondary-foreground: #1e293b;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --accent: #A6C8E2;
+  --accent-foreground: #1e293b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #619DC6;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #619DC6;
+  --primary-foreground: #ffffff;
+  --secondary: #A6C8E2;
+  --secondary-foreground: #0f172a;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #334155;
+  --accent-foreground: #f8fafc;
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --border: #334155;
+  --input: #334155;
+  --ring: #619DC6;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #FFF4F4;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: #619DC6;
+    color: #ffffff;
+  }
+}
+
+/* Custom helper classes matching the wireframe and theme */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.bg-brand-blue {
+  background-color: #619DC6;
+}
+
+.bg-brand-sky {
+  background-color: #A6C8E2;
+}
+
+.bg-brand-blush {
+  background-color: #FFF4F4;
+}
+
+.text-brand-blue {
+  color: #619DC6;
+}
+
+.text-brand-sky {
+  color: #A6C8E2;
+}
+
+.border-brand-blue {
+  border-color: #619DC6;
+}
+
+.border-brand-sky {
+  border-color: #A6C8E2;
+}
+
+/* Hero chevron card with angled pointer on left */
+@media (min-width: 768px) {
+  .hero-chevron-card {
+    clip-path: polygon(36px 0%, 100% 0%, 100% 100%, 36px 100%, 0% 50%);
+  }
+}
+
+/* Diagonal shape accents */
+.angled-stripe-bottom {
+  clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+}
+
+.angled-polygon-right {
+  clip-path: polygon(28% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Portfolio long screenshot hover-scroll effect (border curves removed) */
+.portfolio-scroll-window {
+  height: 460px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 1024px) {
+  .portfolio-scroll-window {
+    height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-scroll-window {
+    height: 260px;
+  }
+}
+
+.portfolio-scroll-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  border-radius: 0 !important;
+}
+
+.group:hover .portfolio-scroll-image,
+.portfolio-scroll-card:hover .portfolio-scroll-image {
+  transform: translateY(calc(-100% + 460px));
+  transition: transform 7.5s cubic-bezier(0.3, 0, 0.4, 1);
+}
+
+@media (max-width: 1024px) {
+  .group:hover .portfolio-scroll-image,
+  .portfolio-scroll-card:hover .portfolio-scroll-image {
+    transform: translateY(calc(-100% + 360px));
+  }
+}
+
+@media (max-width: 640px) {
+  .group:hover .portfolio-scroll-image,
+  .portfolio-scroll-card:hover .portfolio-scroll-image {
+    transform: translateY(calc(-100% + 260px));
+  }
+}
+
+/* Smooth Fade-In Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in-delayed {
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-fade-in-fast {
+  animation: fadeInFast 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
