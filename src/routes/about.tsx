@@ -23,9 +23,9 @@ function AboutPage() {
     <div className="w-full min-h-screen bg-[#FFF4F4] text-slate-800 font-sans selection:bg-[#619DC6] selection:text-white">
       <SiteHeader />
 
-      {/* Hero Banner */}
+      {/* Hero Banner with Bottom Zigzag Curve */}
       <section className="w-full bg-gradient-to-r from-[#619DC6] to-[#A6C8E2] text-white py-16 lg:py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center pb-6 sm:pb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-[#FFF4F4] block mb-2 font-heading">
             ABOUT METAWEBKIT
           </span>
@@ -42,6 +42,17 @@ function AboutPage() {
           className="absolute -bottom-6 -right-12 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"
           aria-hidden="true"
         />
+
+        {/* Bottom Zigzag Curve Divider */}
+        <div className="absolute -bottom-1 left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
+          <svg
+            viewBox="0 0 1200 40"
+            preserveAspectRatio="none"
+            className="relative block w-full h-5 sm:h-8 md:h-10 text-white fill-current"
+          >
+            <path d="M0,0 L40,25 L80,0 L120,25 L160,0 L200,25 L240,0 L280,25 L320,0 L360,25 L400,0 L440,25 L480,0 L520,25 L560,0 L600,25 L640,0 L680,25 L720,0 L760,25 L800,0 L840,25 L880,0 L920,25 L960,0 L1000,25 L1040,0 L1080,25 L1120,0 L1160,25 L1200,0 L1200,40 L0,40 Z" />
+          </svg>
+        </div>
       </section>
 
       {/* Part 1: Responsive Web Design Showcase (User Image 1) */}
@@ -49,13 +60,13 @@ function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Image on Left */}
-            <div className="relative">
+            <div className="relative max-w-md mx-auto w-full">
               <div className="absolute -top-3 -left-3 w-32 h-32 border-t-4 border-l-4 border-[#619DC6] z-0 rounded-tl-xl pointer-events-none" />
-              <div className="rounded-xl overflow-hidden shadow-2xl border-2 border-[#A6C8E2] relative z-10 bg-slate-900">
+              <div className="rounded-none overflow-hidden shadow-2xl border-2 border-[#A6C8E2] relative z-10 bg-white flex items-center justify-center">
                 <img
-                  src="/images/responsive-design.jpg"
+                  src="/images/website.webp"
                   alt="Responsive Web Design Example"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto max-h-[380px] object-contain block"
                 />
               </div>
             </div>
@@ -140,13 +151,13 @@ function AboutPage() {
             </div>
 
             {/* Image on Right */}
-            <div className="relative order-1 lg:order-2">
+            <div className="relative order-1 lg:order-2 max-w-md mx-auto w-full">
               <div className="absolute -bottom-3 -right-3 w-32 h-32 border-b-4 border-r-4 border-[#619DC6] z-0 rounded-br-xl pointer-events-none" />
-              <div className="rounded-xl overflow-hidden shadow-2xl border-2 border-[#A6C8E2] relative z-10 bg-white">
+              <div className="rounded-none overflow-hidden shadow-2xl border-2 border-[#A6C8E2] relative z-10 bg-white flex items-center justify-center">
                 <img
-                  src="/images/social-media.jpg"
+                  src="/images/social_media.webp"
                   alt="Social Media Marketing Management"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto max-h-[380px] object-contain block"
                 />
               </div>
             </div>

@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FloatingSocialDock } from "../components/FloatingSocialDock";
+import { SplashLoader } from "../components/SplashLoader";
+import { ScrollRevealProvider } from "../components/ScrollRevealProvider";
 
 function NotFoundComponent() {
   return (
@@ -128,9 +130,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <FloatingSocialDock />
+      <ScrollRevealProvider>
+        <SplashLoader />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <FloatingSocialDock />
+      </ScrollRevealProvider>
     </QueryClientProvider>
   );
 }

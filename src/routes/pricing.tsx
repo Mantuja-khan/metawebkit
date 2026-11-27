@@ -74,9 +74,9 @@ function PricingPage() {
     <div className="w-full min-h-screen bg-[#FFF4F4] text-slate-800 font-sans selection:bg-[#619DC6] selection:text-white">
       <SiteHeader />
 
-      {/* Hero Banner */}
-      <section className="w-full bg-gradient-to-r from-[#619DC6] via-[#A6C8E2] to-[#619DC6] text-white py-16 lg:py-24 text-center border-b border-[#619DC6]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Banner with Bottom Zigzag Curve */}
+      <section className="w-full bg-gradient-to-r from-[#619DC6] via-[#A6C8E2] to-[#619DC6] text-white py-16 lg:py-24 text-center relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pb-6 sm:pb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-[#FFF4F4] block mb-2 font-heading">
             INVESTMENT & PLANS
           </span>
@@ -88,6 +88,17 @@ function PricingPage() {
             Choose the package that aligns with your growth targets. No hidden surprises, just clear deliverables
             and proven digital ROI.
           </p>
+        </div>
+
+        {/* Bottom Zigzag Curve Divider */}
+        <div className="absolute -bottom-1 left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
+          <svg
+            viewBox="0 0 1200 40"
+            preserveAspectRatio="none"
+            className="relative block w-full h-5 sm:h-8 md:h-10 text-[#FFF4F4] fill-current"
+          >
+            <path d="M0,0 L40,25 L80,0 L120,25 L160,0 L200,25 L240,0 L280,25 L320,0 L360,25 L400,0 L440,25 L480,0 L520,25 L560,0 L600,25 L640,0 L680,25 L720,0 L760,25 L800,0 L840,25 L880,0 L920,25 L960,0 L1000,25 L1040,0 L1080,25 L1120,0 L1160,25 L1200,0 L1200,40 L0,40 Z" />
+          </svg>
         </div>
       </section>
 

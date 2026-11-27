@@ -234,7 +234,7 @@
   }
 }
 
-/* Smooth Fade-In Animations */
+/* Smooth Fade-In & Hero Slide Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -255,6 +255,28 @@
   }
 }
 
+@keyframes heroSlideFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -265,6 +287,130 @@
 
 .animate-fade-in-fast {
   animation: fadeInFast 0.5s ease-out both;
+}
+
+.animate-hero-top {
+  animation: heroSlideFromTop 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-right {
+  animation: heroSlideFromRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Splash Loader Animation: Meta Web Kit flies in from different angles to center */
+@keyframes splashFlyLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-140px, -60px) rotate(-12deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(6px, 2px) rotate(1deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes splashFlyTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160px) scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splashFlyRight {
+  0% {
+    opacity: 0;
+    transform: translate(140px, 60px) rotate(12deg) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-6px, -2px) rotate(-1deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes splashSubtitleFade {
+  0%, 45% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.splash-fly-left {
+  animation: splashFlyLeft 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-fly-top {
+  animation: splashFlyTop 1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.splash-fly-right {
+  animation: splashFlyRight 1s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.splash-subtitle {
+  animation: splashSubtitleFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Full-Screen Left Mobile Drawer Animation */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll Reveal Fade-In Animations (left, right, up) */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-45px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(45px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translate(0, 0) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

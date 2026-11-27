@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -88,27 +88,27 @@ const projectWorks = [
   },
   {
     id: 3,
-    title: "St. Kabir Public School",
-    url: "stkabirschool.org",
-    image: "/images/projects/project-3-school.jpg",
-  },
-  {
-    id: 4,
-    title: "Dubai Desert Safari",
-    url: "desertsafaridubai.com",
-    image: "/images/projects/project-4-safari.jpg",
-  },
-  {
-    id: 5,
     title: "Beneto Luxury Lifestyle",
     url: "beneto.com",
     image: "/images/projects/beneto.png",
   },
   {
-    id: 6,
+    id: 4,
     title: "Montdrive Exotic Car Rental",
     url: "montdrive.com",
     image: "/images/projects/montdrive.png",
+  },
+  {
+    id: 5,
+    title: "St. Kabir Public School",
+    url: "stkabirschool.org",
+    image: "/images/projects/project-3-school.jpg",
+  },
+  {
+    id: 6,
+    title: "Dubai Desert Safari",
+    url: "desertsafaridubai.com",
+    image: "/images/projects/project-4-safari.jpg",
   },
 ];
 
@@ -136,9 +136,48 @@ const testimonials = [
   },
 ];
 
+const heroSlides = [
+  {
+    id: "website-design",
+    badge: "CREATIVE DIGITAL AGENCY",
+    titleLine1: "CUSTOM WEBSITE DESIGN &",
+    titleHighlight: "DEVELOPMENT",
+    description:
+      "We create high-converting modern websites engineered for peak digital performance. From bespoke UI/UX web development and lightning-fast speed to seamless mobile responsiveness—we scale your brand with precision.",
+    primaryCta: { label: "Start Your Project", to: "/contact" },
+    secondaryCta: { label: "View Our Works", to: "/our-works" },
+    image: "/images/hero/hero-website.png",
+    alt: "Modern Responsive Website Design Showcase",
+    label: "Website Design",
+  },
+  {
+    id: "social-media",
+    badge: "FULL-SUITE SOCIAL GROWTH",
+    titleLine1: "DATA-DRIVEN SOCIAL MEDIA",
+    titleHighlight: "MANAGEMENT",
+    description:
+      "Dominate Instagram, Facebook, TikTok & LinkedIn with proven social strategies. We craft viral reels, aesthetic feed curation, and high-ROAS paid advertising campaigns that turn followers into paying customers.",
+    primaryCta: { label: "Start Your Project", to: "/contact" },
+    secondaryCta: { label: "Get Free Proposal", to: "/contact" },
+    image: "/images/hero/hero-social.png",
+    alt: "Social Media Marketing & Viral Content Showcase",
+    label: "Social Media",
+  },
+];
+
 function HomePage() {
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [aboutHovered, setAboutHovered] = useState(false);
+
+  // Auto-switch between Website Design and Social Media parts every 8 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, []);
 
   const prevTestimonial = () => {
     setTestimonialIdx((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
@@ -153,10 +192,10 @@ function HomePage() {
       {/* 1. TOP HEADER & NAVBAR */}
       <SiteHeader />
 
-      {/* 2. HERO SECTION (FULL VIEWPORT HEIGHT WITH BLURRED BACKGROUND IMAGE) */}
-      <section className="w-full min-h-[calc(100vh-5rem)] min-h-[calc(100svh-5rem)] flex items-center relative overflow-hidden py-12 lg:py-16 border-b border-[#619DC6]/30 animate-fade-in">
+      {/* 2. HERO SECTION (DUAL ALTERNATING WEBSITE & SOCIAL SLIDES - 8S CYCLE) */}
+      <section className="w-full min-h-screen flex items-center relative overflow-hidden -mt-20 pt-24 pb-8 sm:pb-12 lg:pb-16 border-b border-[#619DC6]/30">
         {/* Background Image Container with Soft Blur */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
             src="/images/hero-bg.jpg"
             alt="Hero background workspace"
@@ -168,67 +207,113 @@ function HomePage() {
 
         {/* Full-Width Hero Container */}
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
-            {/* Left Content (Shows below image on small screens, left on large screens) */}
-            <div className="order-2 lg:order-1 lg:col-span-7 relative py-2 sm:py-4 animate-fade-in">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#619DC6] block mb-2 font-heading drop-shadow-xs">
-                CREATIVE DIGITAL AGENCY
-              </span>
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tight leading-tight uppercase mb-4 font-heading drop-shadow-xs">
-                WEBSITE DESIGN & <br />
-                <span className="text-[#619DC6]">SOCIAL MEDIA</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-12 items-center w-full min-h-[420px] sm:min-h-[500px]">
+            {/* Left Content (Slide comes from TOP, key re-triggers animation every 8s) */}
+            <div
+              key={`hero-text-${heroSlideIdx}`}
+              className="order-2 lg:order-1 lg:col-span-7 relative py-1 sm:py-4 animate-hero-top"
+            >
+              <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
+                <span className="text-[11px] sm:text-xs uppercase tracking-widest font-bold text-[#619DC6] font-heading drop-shadow-xs">
+                  {heroSlides[heroSlideIdx].badge}
+                </span>
+                <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-[#464B71] text-white rounded-none">
+                  Part {heroSlideIdx + 1} of 2
+                </span>
+              </div>
+              <h1 className="text-xl sm:text-3xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tight leading-tight uppercase mb-2 sm:mb-4 font-heading drop-shadow-xs">
+                {heroSlides[heroSlideIdx].titleLine1} <br />
+                <span className="text-[#619DC6]">{heroSlides[heroSlideIdx].titleHighlight}</span>
               </h1>
-              <p className="text-xs sm:text-base text-slate-800 leading-relaxed max-w-2xl mb-6 sm:mb-8 font-medium drop-shadow-xs">
-                We create high-converting modern websites and data-driven social media growth strategies.
-                From bespoke UI/UX web development to viral reels, feed curation, and targeted ad
-                campaigns—we scale your brand across every digital channel.
+              <p className="text-xs sm:text-base text-slate-800 leading-relaxed max-w-2xl mb-3 sm:mb-6 font-medium drop-shadow-xs">
+                {heroSlides[heroSlideIdx].description}
               </p>
-              <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
+              
+              {/* Single row buttons */}
+              <div className="flex flex-row flex-nowrap items-center gap-2 sm:gap-3.5">
                 <Button
                   asChild
-                  className="bg-[#464B71] hover:bg-[#363a58] text-white rounded-none text-xs sm:text-sm font-semibold px-6 sm:px-7 py-3 uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-colors"
+                  className="bg-[#464B71] hover:bg-[#363a58] text-white rounded-none text-[11px] sm:text-sm font-semibold px-3.5 sm:px-7 py-2 sm:py-3 uppercase tracking-wider inline-flex items-center gap-1 sm:gap-2 shadow-md transition-colors whitespace-nowrap"
                 >
-                  <Link to="/services">
-                    Explore Services <ArrowRight size={15} />
+                  <Link to={heroSlides[heroSlideIdx].primaryCta.to}>
+                    {heroSlides[heroSlideIdx].primaryCta.label} <ArrowRight size={14} />
                   </Link>
                 </Button>
                 <Button
                   asChild
                   variant="outline"
-                  className="border-slate-800 text-slate-800 hover:bg-[#464B71] hover:text-white hover:border-[#464B71] bg-white/70 backdrop-blur-xs rounded-none text-xs sm:text-sm font-semibold px-5 sm:px-6 py-3 uppercase tracking-wider transition-colors shadow-xs"
+                  className="border-slate-800 text-slate-800 hover:bg-[#464B71] hover:text-white hover:border-[#464B71] bg-white/70 backdrop-blur-xs rounded-none text-[11px] sm:text-sm font-semibold px-3 sm:px-6 py-2 sm:py-3 uppercase tracking-wider transition-colors shadow-xs whitespace-nowrap"
                 >
-                  <Link to="/about">Learn More</Link>
+                  <Link to={heroSlides[heroSlideIdx].secondaryCta.to}>
+                    {heroSlides[heroSlideIdx].secondaryCta.label}
+                  </Link>
                 </Button>
+              </div>
+
+              {/* 8-Second Slide Switchers / Progress Tabs */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-4 sm:mt-6 pt-2 sm:pt-4 border-t border-[#A6C8E2]/50">
+                {heroSlides.map((slide, idx) => {
+                  const isActive = heroSlideIdx === idx;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setHeroSlideIdx(idx)}
+                      className={`text-left transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-none border text-[10px] sm:text-xs font-semibold uppercase tracking-wider ${isActive
+                        ? "bg-[#464B71] text-white border-[#464B71] shadow-xs"
+                        : "bg-white/70 text-slate-700 border-slate-300 hover:bg-white"
+                        }`}
+                      aria-label={`Switch to ${slide.label}`}
+                    >
+                      <span className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${isActive ? "bg-[#A6C8E2] animate-pulse" : "bg-slate-400"}`} />
+                      <span>{slide.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Hero Graphic Showcase (Shows on TOP on small screens, right on large screens) */}
-            <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end w-full mb-4 lg:mb-0 animate-fade-in">
-              <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg aspect-[16/11] sm:aspect-[4/3] bg-white/85 backdrop-blur-md shadow-xl border-2 border-white/90 flex flex-col items-center justify-center text-slate-700 p-5 sm:p-8 relative overflow-hidden group">
-                <div className="flex items-center space-x-3 mb-2 sm:mb-3 text-[#619DC6]">
-                  <span className="p-2.5 sm:p-3 bg-[#FFF4F4] border border-[#A6C8E2] rounded-full shadow-xs">
-                    <Globe size={24} className="sm:size-7" />
-                  </span>
-                  <span className="p-2.5 sm:p-3 bg-[#FFF4F4] border border-[#A6C8E2] rounded-full shadow-xs">
-                    <Share2 size={24} className="sm:size-7" />
-                  </span>
-                </div>
-                <span className="text-xs sm:text-base font-bold uppercase tracking-widest text-slate-900 text-center font-heading">
-                  Web Design & Social Management
-                </span>
-                <span className="text-[11px] sm:text-xs text-[#619DC6] font-medium mt-1">Interactive Agency Showcase</span>
-                <div className="mt-3 sm:mt-4 flex items-center space-x-2 text-[10px] sm:text-[11px] text-slate-600 bg-[#FFF4F4] px-3 sm:px-3.5 py-1.5 border border-[#A6C8E2]">
-                  <Sparkles size={13} className="text-[#619DC6]" />
-                  <span>Custom UI/UX · Reels · Paid Campaigns</span>
-                </div>
+            {/* Right Hero Image (Enlarged for Website Design slide as requested) */}
+            <div
+              key={`hero-img-${heroSlideIdx}`}
+              className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end w-full mb-2 lg:mb-0 animate-hero-right"
+            >
+              <div
+                className={`w-full flex items-center justify-center p-0 bg-transparent border-0 shadow-none ${
+                  heroSlideIdx === 0
+                    ? "max-w-[280px] sm:max-w-[380px] md:max-w-lg lg:max-w-2xl"
+                    : "max-w-[200px] sm:max-w-[270px] md:max-w-sm lg:max-w-xl"
+                }`}
+              >
+                <img
+                  src={heroSlides[heroSlideIdx].image}
+                  alt={heroSlides[heroSlideIdx].alt}
+                  className={`w-full h-auto object-contain drop-shadow-2xl select-none transition-all duration-500 ${
+                    heroSlideIdx === 0
+                      ? "max-h-[250px] sm:max-h-[350px] md:max-h-[460px] lg:max-h-[620px] scale-105"
+                      : "max-h-[175px] sm:max-h-[240px] md:max-h-[320px] lg:max-h-[500px]"
+                  }`}
+                  loading="eager"
+                />
               </div>
             </div>
           </div>
         </div>
 
+        {/* Bottom Zigzag Curve Divider */}
+        <div className="absolute -bottom-1 left-0 right-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
+          <svg
+            viewBox="0 0 1200 40"
+            preserveAspectRatio="none"
+            className="relative block w-full h-5 sm:h-8 md:h-10 text-[#FFF4F4] fill-current"
+          >
+            <path d="M0,0 L40,25 L80,0 L120,25 L160,0 L200,25 L240,0 L280,25 L320,0 L360,25 L400,0 L440,25 L480,0 L520,25 L560,0 L600,25 L640,0 L680,25 L720,0 L760,25 L800,0 L840,25 L880,0 L920,25 L960,0 L1000,25 L1040,0 L1080,25 L1120,0 L1160,25 L1200,0 L1200,40 L0,40 Z" />
+          </svg>
+        </div>
+
         {/* Bottom Accent Angled Polygon Slice */}
         <div
-          className="hidden sm:block absolute bottom-0 right-[25%] lg:right-[32%] w-52 lg:w-72 h-8 lg:h-11 bg-[#619DC6] angled-stripe-bottom z-20 pointer-events-none"
+          className="hidden sm:block absolute bottom-0 right-[25%] lg:right-[32%] w-52 lg:w-72 h-8 lg:h-11 bg-[#619DC6] angled-stripe-bottom z-10 pointer-events-none opacity-50"
           aria-hidden="true"
         />
       </section>
@@ -236,9 +321,9 @@ function HomePage() {
       {/* 3. ABOUT US SECTION (FEATURING USER-UPLOADED IMAGES) */}
       <section className="w-full bg-[#FFF4F4] py-16 sm:py-24 border-b border-[#A6C8E2]/40 animate-fade-in">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Column Text Content */}
-            <div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            {/* Left Column Text Content (Shows below image on mobile, left on desktop) */}
+            <div className="order-2 lg:order-1 reveal-left">
               <div className="mb-6">
                 <span className="text-xs font-bold tracking-widest uppercase text-[#619DC6] block mb-1">
                   Who We Are
@@ -274,31 +359,47 @@ function HomePage() {
               </Button>
             </div>
 
-            {/* Right Column Layered Photo Composition (USER UPLOADED IMAGES - ONLY IMAGES DISPLAYED) */}
-            <div className="relative pt-6 pr-6 sm:pr-8">
+            {/* Right Column Layered Photo Composition (Shows on TOP on mobile, right on desktop) */}
+            <div className="order-1 lg:order-2 relative pt-6 pr-6 sm:pr-8 mb-6 lg:mb-0 reveal-right">
               {/* Wireframe Decorative Corner Frame */}
               <div
                 className="absolute top-0 right-0 w-3/4 h-3/4 border-t-2 border-r-2 border-[#619DC6] z-0 pointer-events-none rounded-tr-lg"
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 space-y-[-70px] sm:space-y-[-90px]">
-                {/* 1. User Uploaded Image for Responsive Web Design (Clean image with zero text overlay) */}
-                <div className="w-4/5 rounded-none border-2 border-white shadow-xl overflow-hidden bg-white group hover:scale-[1.02] transition-transform duration-300">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 rounded-none">
+              <div
+                className="relative z-10 max-w-sm sm:max-w-md mx-auto cursor-pointer group/about"
+                onMouseEnter={() => setAboutHovered(true)}
+                onMouseLeave={() => setAboutHovered(false)}
+              >
+                {/* 1. Website Design Showcase (Initially behind, smoothly comes forward on hover) */}
+                <div
+                  className={`w-[74%] rounded-none border-2 border-white overflow-hidden bg-white transition-all duration-500 ease-in-out ${
+                    aboutHovered
+                      ? "relative z-30 scale-105 shadow-2xl translate-x-2 translate-y-2 ring-2 ring-[#619DC6]"
+                      : "relative z-10 scale-100 shadow-xl opacity-95 group-hover/about:z-30 group-hover/about:scale-105 group-hover/about:shadow-2xl group-hover/about:translate-x-2 group-hover/about:translate-y-2 group-hover/about:ring-2 group-hover/about:ring-[#619DC6]"
+                  }`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 rounded-none">
                     <img
-                      src="/images/responsive-design.jpg"
-                      alt="Responsive Web Design Showcase - Luxora Drive"
+                      src="/images/website.webp"
+                      alt="Website Design Showcase"
                       className="w-full h-full object-cover object-top rounded-none"
                     />
                   </div>
                 </div>
 
-                {/* 2. User Uploaded Image for Social Media Marketing Management (Clean image with zero text overlay) */}
-                <div className="w-4/5 rounded-none border-2 border-white shadow-2xl overflow-hidden bg-white ml-auto relative z-20 group hover:scale-[1.02] transition-transform duration-300">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100 rounded-none">
+                {/* 2. Social Media Management Showcase (Initially in front, smoothly retreats on hover) */}
+                <div
+                  className={`w-[74%] rounded-none border-2 border-white overflow-hidden bg-white ml-auto -mt-20 sm:-mt-24 transition-all duration-500 ease-in-out ${
+                    aboutHovered
+                      ? "relative z-10 scale-95 shadow-md opacity-85"
+                      : "relative z-20 scale-100 shadow-2xl opacity-100 group-hover/about:z-10 group-hover/about:scale-95 group-hover/about:shadow-md group-hover/about:opacity-85"
+                  }`}
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 rounded-none">
                     <img
-                      src="/images/social-media.jpg"
+                      src="/images/social_media.webp"
                       alt="Social Media Marketing Management Showcase"
                       className="w-full h-full object-cover object-center rounded-none"
                     />
@@ -325,7 +426,7 @@ function HomePage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Centered Heading */}
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-14 reveal-up">
             <span className="text-xs font-bold uppercase tracking-widest text-[#A6C8E2] block mb-1">
               End-To-End Capabilities
             </span>
@@ -344,10 +445,19 @@ function HomePage() {
             {featureCards.slice(0, 4).map((card) => (
               <div
                 key={card.id}
-                className="bg-[#FFF4F4]/95 backdrop-blur-sm text-slate-900 rounded-lg p-5 shadow-xl border border-white/80 flex flex-col justify-between hover:translate-y-[-4px] transition-all hover:border-[#619DC6]"
+                className="bg-[#FFF4F4]/95 backdrop-blur-sm text-slate-900 rounded-lg p-5 shadow-xl border border-white/80 flex flex-col justify-between hover:translate-y-[-4px] transition-all hover:border-[#619DC6] relative overflow-hidden group reveal-up"
               >
+                {/* 1/4 Circle Corner Accent (Quarter-Circle attached in top-right) */}
+                <div className="absolute top-0 right-0 w-12 h-12 pointer-events-none overflow-hidden z-10">
+                  <svg viewBox="0 0 100 100" className="w-full h-full">
+                    <path d="M100,0 L0,0 A100,100 0 0,0 100,100 Z" fill="#619DC6" fillOpacity="0.85" />
+                    <circle cx="100" cy="0" r="65" fill="none" stroke="#FFF4F4" strokeWidth="6" strokeOpacity="0.55" />
+                    <circle cx="100" cy="0" r="32" fill="#FFF4F4" fillOpacity="0.4" />
+                  </svg>
+                </div>
+
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-2 font-heading">{card.title}</h3>
+                  <h3 className="font-bold text-sm text-slate-900 mb-2 font-heading pr-7">{card.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{card.text}</p>
                 </div>
                 <div className="flex justify-end mt-4">
@@ -368,10 +478,19 @@ function HomePage() {
             {featureCards.slice(4, 7).map((card) => (
               <div
                 key={card.id}
-                className="bg-[#FFF4F4]/95 backdrop-blur-sm text-slate-900 rounded-lg p-5 shadow-xl border border-white/80 flex flex-col justify-between hover:translate-y-[-4px] transition-all hover:border-[#619DC6]"
+                className="bg-[#FFF4F4]/95 backdrop-blur-sm text-slate-900 rounded-lg p-5 shadow-xl border border-white/80 flex flex-col justify-between hover:translate-y-[-4px] transition-all hover:border-[#619DC6] relative overflow-hidden group reveal-up"
               >
+                {/* 1/4 Circle Corner Accent (Quarter-Circle attached in top-right) */}
+                <div className="absolute top-0 right-0 w-12 h-12 pointer-events-none overflow-hidden z-10">
+                  <svg viewBox="0 0 100 100" className="w-full h-full">
+                    <path d="M100,0 L0,0 A100,100 0 0,0 100,100 Z" fill="#619DC6" fillOpacity="0.85" />
+                    <circle cx="100" cy="0" r="65" fill="none" stroke="#FFF4F4" strokeWidth="6" strokeOpacity="0.55" />
+                    <circle cx="100" cy="0" r="32" fill="#FFF4F4" fillOpacity="0.4" />
+                  </svg>
+                </div>
+
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-2 font-heading">{card.title}</h3>
+                  <h3 className="font-bold text-sm text-slate-900 mb-2 font-heading pr-7">{card.title}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{card.text}</p>
                 </div>
                 <div className="flex justify-end mt-4">
@@ -403,9 +522,9 @@ function HomePage() {
             <div className="w-14 h-1.5 bg-[#619DC6] mx-auto rounded-full mt-2" />
           </div>
 
-          {/* Grid of Projects (Showing ONLY images with slow hover scroll: 3 in desktop, 2 in small screens, zero curves) */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-            {projectWorks.map((work) => (
+          {/* Grid of Projects (Showing ONLY 4 featured projects on homepage: 4 in desktop row, 2 in small screens, zero curves) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {projectWorks.slice(0, 4).map((work) => (
               <div
                 key={work.id}
                 className="group portfolio-scroll-card rounded-none overflow-hidden shadow-md border border-slate-300 hover:border-[#619DC6] transition-all bg-white"
@@ -467,18 +586,18 @@ function HomePage() {
           {/* Two Large Side-by-Side Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
             {/* Card 1: Website Design & Development */}
-            <div className="bg-white border-2 border-[#A6C8E2]/60 rounded-none p-6 shadow-md flex flex-col sm:flex-row gap-6 items-stretch relative">
+            <div className="bg-white border-2 border-[#A6C8E2]/60 rounded-none p-6 shadow-md flex flex-col sm:flex-row gap-6 items-stretch relative reveal-left">
               {/* Left Side: Image with Top-Left Decorative Corner Frame */}
               <div className="w-full sm:w-1/2 relative pt-2 pl-2">
                 <div
                   className="absolute top-0 left-0 w-28 h-28 border-t-2 border-l-2 border-[#619DC6] z-0 pointer-events-none rounded-none"
                   aria-hidden="true"
                 />
-                <div className="w-full h-56 sm:h-full min-h-[220px] rounded-none relative z-10 overflow-hidden border border-[#A6C8E2]">
+                <div className="w-full h-48 sm:h-56 md:h-full min-h-[190px] sm:min-h-[220px] rounded-none relative z-10 overflow-hidden border border-[#A6C8E2] bg-slate-50 flex items-center justify-center p-2">
                   <img
-                    src="/images/responsive-design.jpg"
+                    src="/images/website.webp"
                     alt="Web Architecture"
-                    className="w-full h-full object-cover object-center rounded-none"
+                    className="w-full h-full object-contain object-center rounded-none"
                   />
                 </div>
               </div>
@@ -519,18 +638,18 @@ function HomePage() {
             </div>
 
             {/* Card 2: Social Media Management */}
-            <div className="bg-white border-2 border-[#A6C8E2]/60 rounded-none p-6 shadow-md flex flex-col sm:flex-row gap-6 items-stretch relative">
+            <div className="bg-white border-2 border-[#A6C8E2]/60 rounded-none p-6 shadow-md flex flex-col sm:flex-row gap-6 items-stretch relative reveal-right">
               {/* Left Side: Image with Top-Left Decorative Corner Frame */}
               <div className="w-full sm:w-1/2 relative pt-2 pl-2">
                 <div
                   className="absolute top-0 left-0 w-28 h-28 border-t-2 border-l-2 border-[#619DC6] z-0 pointer-events-none rounded-none"
                   aria-hidden="true"
                 />
-                <div className="w-full h-56 sm:h-full min-h-[220px] rounded-none relative z-10 overflow-hidden border border-[#A6C8E2]">
+                <div className="w-full h-48 sm:h-56 md:h-full min-h-[190px] sm:min-h-[220px] rounded-none relative z-10 overflow-hidden border border-[#A6C8E2] bg-slate-50 flex items-center justify-center p-2">
                   <img
-                    src="/images/social-media.jpg"
+                    src="/images/social_media.webp"
                     alt="Social Media Growth"
-                    className="w-full h-full object-cover object-center rounded-none"
+                    className="w-full h-full object-contain object-center rounded-none"
                   />
                 </div>
               </div>
@@ -592,8 +711,8 @@ function HomePage() {
       <section className="w-full bg-gradient-to-r from-[#A6C8E2]/60 via-[#FFF4F4] to-[#A6C8E2]/60 py-16 sm:py-20 relative overflow-hidden border-b border-[#619DC6]/30 animate-fade-in">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Left Column Content */}
-            <div className="lg:col-span-6 animate-fade-in">
+            {/* Left Column Content (Shows below image on mobile, left on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-6 reveal-left">
               <span className="text-xs font-bold uppercase tracking-widest text-[#619DC6] block mb-1">
                 Strategic Synergy
               </span>
@@ -614,13 +733,13 @@ function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: User-provided Illustration for Connecting Web Design With Social Media Impact */}
-            <div className="lg:col-span-6 flex items-center justify-center animate-fade-in-delayed">
-              <div className="w-full max-w-lg bg-white/90 backdrop-blur-xs p-4 sm:p-6 shadow-xl border-2 border-white/95 rounded-none flex items-center justify-center">
+            {/* Right Column: User-provided Illustration (Shows ON TOP on mobile, right on desktop) */}
+            <div className="order-1 lg:order-2 lg:col-span-6 flex items-center justify-center mb-4 lg:mb-0 reveal-right">
+              <div className="w-full max-w-lg p-3 sm:p-6 rounded-none flex items-center justify-center">
                 <img
-                  src="/images/connecting-impact.jpg"
+                  src="/images/connecting-impact.gif"
                   alt="Connecting Web Design With Social Media Impact"
-                  className="w-full h-auto max-h-[380px] object-contain mx-auto rounded-none"
+                  className="w-full h-auto max-h-[260px] sm:max-h-[380px] object-contain mx-auto rounded-none"
                 />
               </div>
             </div>
